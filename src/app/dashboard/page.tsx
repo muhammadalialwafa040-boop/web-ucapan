@@ -5,6 +5,7 @@ import { formatDate } from '@/lib/utils';
 import { Greeting, GreetingTheme } from '@/types/greeting';
 import Link from 'next/link';
 import { Plus, Inbox, Sparkles } from 'lucide-react';
+import DeleteCardButton from '@/components/DeleteCardButton';
 
 const badgeColor: Record<GreetingTheme, string> = {
     rose: 'bg-rose-100 text-rose-600',
@@ -108,9 +109,10 @@ const badgeColor: Record<GreetingTheme, string> = {
                         </p>
                     </div>
 
-                    <div className="mt-5 border-t border-slate-100 pt-4">
-                        <ShareButton slug={item.slug} recipientName={item.recipient_name} />
-                    </div>
+                        <div className="mt-5 border-t border-slate-100 pt-4">
+                            <ShareButton slug={item.slug} recipientName={item.recipient_name} />
+                            <DeleteCardButton cardId={item.id} />
+                        </div>
                     </div>
                 ))}
                 </div>
