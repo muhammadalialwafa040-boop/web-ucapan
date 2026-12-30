@@ -21,14 +21,21 @@ interface AuroraBackgroundProps {
 
     useEffect(() => {
         if (controlledDark !== undefined) return;
+
+        const syncTheme = () => {
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light') {
-        setInternalDark(false);
-        document.documentElement.classList.remove('dark');
+            setInternalDark(false);
+            document.documentElement.classList.remove('dark');
         } else {
-        setInternalDark(true);
-        document.documentElement.classList.add('dark');
+            setInternalDark(true);
+            document.documentElement.classList.add('dark');
         }
+        };
+
+        syncTheme();
+        window.addEventListener('theme-change', syncTheme);
+        return () => window.removeEventListener('theme-change', syncTheme);
     }, [controlledDark]);
 
     const handleToggle = () => {
@@ -45,6 +52,7 @@ interface AuroraBackgroundProps {
         document.documentElement.classList.remove('dark');
         localStorage.setItem('theme', 'light');
         }
+        window.dispatchEvent(new Event('theme-change'));
     };
 
     return (
