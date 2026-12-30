@@ -16,7 +16,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
     });
 
     export const metadata: Metadata = {
-    title: 'UcapanKu — Buat & Kirim Ucapan Digital',
+    title: 'AaGreats — Buat & Kirim Ucapan Digital',
     description: 'Platform untuk membuat dan mengirim kartu ucapan spesial dengan link unik.',
     };
 

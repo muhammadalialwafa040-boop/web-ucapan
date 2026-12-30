@@ -56,7 +56,7 @@ interface NavbarProps {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-rose-500 to-orange-400 text-white shadow-md shadow-rose-500/25">
                 <Gift className="h-5 w-5" />
             </span>
-            UcapanKu
+            AaGreats
             </Link>
 
             <div className="flex items-center gap-2 sm:gap-3">

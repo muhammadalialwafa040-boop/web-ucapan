@@ -25,7 +25,7 @@ interface PageProps {
 
     if (!data) {
         return {
-        title: 'Ucapan Tidak Ditemukan | UcapanKu',
+        title: 'Ucapan Tidak Ditemukan | AaGreats',
         };
     }
 

@@ -73,7 +73,7 @@ export default function AuthForm() {
             <Gift className="h-7 w-7" />
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            Masuk ke UcapanKu
+            Masuk ke Aagreats
             </h1>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
             Masuk dengan satu klik untuk membuat & mengelola kartu ucapan interaktifmu
