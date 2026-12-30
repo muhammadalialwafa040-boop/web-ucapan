@@ -1,22 +1,51 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @keyframes blob {
     0% {
         transform: translate(0px, 0px) scale(1);
     }
     33% {
-        transform: translate(30px, -40px) scale(1.1);
+        transform: translate(30px, -40px) scale(1.12);
     }
     66% {
-        transform: translate(-20px, 20px) scale(0.95);
+        transform: translate(-25px, 25px) scale(0.92);
     }
     100% {
         transform: translate(0px, 0px) scale(1);
     }
     }
 
+    @keyframes aurora {
+    0% {
+        transform: translate(0%, 0%) scale(1) rotate(0deg);
+    }
+    33% {
+        transform: translate(6%, -8%) scale(1.15) rotate(8deg);
+    }
+    66% {
+        transform: translate(-6%, 6%) scale(0.9) rotate(-6deg);
+    }
+    100% {
+        transform: translate(0%, 0%) scale(1) rotate(0deg);
+    }
+    }
+
     .animate-blob {
     animation: blob 8s infinite ease-in-out;
+    }
+
+    .animate-aurora-slow {
+    animation: aurora 14s infinite ease-in-out;
+    }
+
+    .animate-aurora-medium {
+    animation: aurora 11s infinite ease-in-out reverse;
+    }
+
+    .animate-aurora-fast {
+    animation: aurora 9s infinite ease-in-out;
     }
 
     .animation-delay-2000 {
@@ -25,4 +54,8 @@
 
     .animation-delay-4000 {
     animation-delay: 4s;
+    }
+
+    html {
+    scroll-behavior: smooth;
 }
