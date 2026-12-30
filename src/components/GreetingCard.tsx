@@ -1,61 +1,50 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { Sparkles, PartyPopper } from 'lucide-react';
 import { GreetingTheme } from '@/types/greeting';
-import { PartyPopper, Sparkles } from 'lucide-react';
 
 interface GreetingCardProps {
     title: string;
     recipientName: string;
-    senderName?: string;
+    senderName?: string | null;
     message: string;
     theme: GreetingTheme;
     }
 
     const themeStyles: Record<
     GreetingTheme,
-    { bg: string; card: string; accent: string; text: string; subtext: string; badge: string }
+    { wrapper: string; badge: string; title: string; button: string }
     > = {
     rose: {
-        bg: 'bg-gradient-to-br from-rose-200 via-pink-100 to-orange-100',
-        card: 'bg-white/85 border-white/80',
-        accent: 'text-rose-500',
-        text: 'text-slate-800',
-        subtext: 'text-slate-500',
-        badge: 'bg-rose-100 text-rose-600',
+        wrapper: 'from-rose-500/30 via-purple-500/25 to-pink-500/30',
+        badge: 'bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-200',
+        title: 'from-rose-500 via-pink-500 to-purple-500',
+        button: 'bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-500/20 dark:text-rose-200',
     },
     ocean: {
-        bg: 'bg-gradient-to-br from-sky-200 via-blue-100 to-indigo-200',
-        card: 'bg-white/85 border-white/80',
-        accent: 'text-blue-600',
-        text: 'text-slate-800',
-        subtext: 'text-slate-500',
-        badge: 'bg-blue-100 text-blue-700',
+        wrapper: 'from-blue-500/30 via-cyan-500/25 to-indigo-500/30',
+        badge: 'bg-blue-100 text-blue-600 dark:bg-blue-500/20 dark:text-blue-200',
+        title: 'from-blue-500 via-cyan-500 to-indigo-500',
+        button: 'bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-500/20 dark:text-blue-200',
     },
     sunset: {
-        bg: 'bg-gradient-to-br from-amber-200 via-orange-200 to-rose-200',
-        card: 'bg-white/85 border-white/80',
-        accent: 'text-orange-500',
-        text: 'text-slate-800',
-        subtext: 'text-slate-500',
-        badge: 'bg-orange-100 text-orange-600',
+        wrapper: 'from-orange-500/30 via-rose-500/25 to-amber-500/30',
+        badge: 'bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-200',
+        title: 'from-orange-500 via-rose-500 to-amber-500',
+        button: 'bg-orange-50 text-orange-600 hover:bg-orange-100 dark:bg-orange-500/20 dark:text-orange-200',
     },
     emerald: {
-        bg: 'bg-gradient-to-br from-emerald-200 via-teal-100 to-cyan-100',
-        card: 'bg-white/85 border-white/80',
-        accent: 'text-emerald-600',
-        text: 'text-slate-800',
-        subtext: 'text-slate-500',
-        badge: 'bg-emerald-100 text-emerald-700',
+        wrapper: 'from-emerald-500/30 via-teal-500/25 to-cyan-500/30',
+        badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
+        title: 'from-emerald-500 via-teal-500 to-cyan-500',
+        button: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/20 dark:text-emerald-200',
     },
     dark: {
-        bg: 'bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-800',
-        card: 'bg-slate-800/80 border-slate-700/80',
-        accent: 'text-amber-400',
-        text: 'text-slate-100',
-        subtext: 'text-slate-400',
-        badge: 'bg-amber-400/15 text-amber-300',
+        wrapper: 'from-purple-600/40 via-indigo-900/50 to-amber-500/30',
+        badge: 'bg-amber-500/20 text-amber-300',
+        title: 'from-amber-200 via-yellow-300 to-amber-500',
+        button: 'bg-amber-500/20 text-amber-200 hover:bg-amber-500/30',
     },
     };
 
@@ -67,62 +56,84 @@ interface GreetingCardProps {
     theme,
     }: GreetingCardProps) {
     const style = themeStyles[theme] || themeStyles.rose;
+    const isDarkCard = theme === 'dark';
 
-    const fireConfetti = () => {
+    const triggerConfetti = () => {
         confetti({
         particleCount: 90,
-        spread: 70,
+        spread: 75,
         origin: { y: 0.6 },
         });
     };
 
     return (
-        <div className={`w-full rounded-[2rem] p-6 sm:p-10 transition-colors duration-500 ${style.bg}`}>
-        <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className={`mx-auto max-w-lg rounded-3xl border p-8 text-center shadow-2xl backdrop-blur-xl ${style.card}`}
+        <div
+        className={`rounded-3xl bg-gradient-to-br p-1.5 shadow-2xl backdrop-blur-xl transition-all duration-500 ${style.wrapper}`}
         >
-            <div
-            className={`mb-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold ${style.badge}`}
+        <div
+            className={`relative overflow-hidden rounded-[22px] px-6 py-10 text-center sm:px-10 sm:py-12 ${
+            isDarkCard
+                ? 'bg-slate-950/90 text-white'
+                : 'bg-white/95 text-slate-800 dark:bg-slate-900/85 dark:text-white'
+            }`}
+        >
+            {/* Badge */}
+            <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold ${style.badge}`}
             >
             <Sparkles className="h-3.5 w-3.5" />
             Pesan Spesial
-            </div>
+            </span>
 
-            <h2 className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${style.accent}`}>
-            {title || 'Judul Ucapanmu'}
+            {/* Judul dengan Font Hadiah (Playfair Display) */}
+            <h2
+            className={`mt-5 bg-gradient-to-r bg-clip-text font-serif text-3xl font-bold italic tracking-tight text-transparent sm:text-4xl ${style.title}`}
+            >
+            {title || 'Selamat Ulang Tahun!'}
             </h2>
 
-            <p className={`mt-3 text-sm font-medium ${style.subtext}`}>
-            Untuk: <span className={`font-bold ${style.text}`}>{recipientName || 'Nama Penerima'}</span>
+            <p
+            className={`mt-2 text-sm font-medium ${
+                isDarkCard ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'
+            }`}
+            >
+            Untuk:{' '}
+            <span className={isDarkCard ? 'font-bold text-white' : 'font-bold text-slate-900 dark:text-white'}>
+                {recipientName || 'Nama Penerima'}
+            </span>
             </p>
 
-            <div className={`my-6 h-px w-20 mx-auto opacity-30 bg-current ${style.accent}`} />
-
-            <p className={`whitespace-pre-line text-base leading-relaxed ${style.text}`}>
-            {message ||
-                'Tulis pesan tulus atau ucapan spesialmu di sini. Pratinjau akan langsung muncul secara otomatis.'}
+            {/* Isi Pesan */}
+            <p
+            className={`mx-auto mt-6 max-w-md whitespace-pre-line text-sm leading-relaxed sm:text-base ${
+                isDarkCard ? 'text-slate-200' : 'text-slate-600 dark:text-slate-200'
+            }`}
+            >
+            {message || 'Tulis pesan tulus atau ucapan spesialmu di sini. Pratinjau akan langsung muncul secara otomatis.'}
             </p>
 
             {senderName && (
-            <p className={`mt-8 text-sm italic ${style.subtext}`}>
-                — dari <span className={`font-bold not-italic ${style.text}`}>{senderName}</span>
+            <p
+                className={`mt-5 font-serif text-sm italic ${
+                isDarkCard ? 'text-amber-300' : 'text-slate-500 dark:text-slate-400'
+                }`}
+            >
+                — Dari {senderName}
             </p>
             )}
 
-            <motion.button
-            type="button"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={fireConfetti}
-            className={`mt-7 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold shadow-sm transition ${style.badge}`}
+            {/* Tombol Konfeti */}
+            <div className="mt-8">
+            <button
+                type="button"
+                onClick={triggerConfetti}
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition sm:text-sm ${style.button}`}
             >
-            <PartyPopper className="h-4 w-4" />
-            Rayakan dengan Konfeti
-            </motion.button>
-        </motion.div>
+                <PartyPopper className="h-4 w-4" />
+                Rayakan dengan Konfeti
+            </button>
+            </div>
+        </div>
         </div>
     );
-    }
+}
