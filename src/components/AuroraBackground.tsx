@@ -6,28 +6,38 @@ import { Moon, Sun } from 'lucide-react';
 interface AuroraBackgroundProps {
     children: React.ReactNode;
     showThemeToggle?: boolean;
+    isDark?: boolean;
+    onToggleTheme?: () => void;
     }
 
     export default function AuroraBackground({
     children,
     showThemeToggle = true,
+    isDark: controlledDark,
+    onToggleTheme,
     }: AuroraBackgroundProps) {
-    const [isDark, setIsDark] = useState(true);
+    const [internalDark, setInternalDark] = useState(true);
+    const isDark = controlledDark !== undefined ? controlledDark : internalDark;
 
     useEffect(() => {
+        if (controlledDark !== undefined) return;
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light') {
-        setIsDark(false);
+        setInternalDark(false);
         document.documentElement.classList.remove('dark');
         } else {
-        setIsDark(true);
+        setInternalDark(true);
         document.documentElement.classList.add('dark');
         }
-    }, []);
+    }, [controlledDark]);
 
-    const toggleTheme = () => {
-        const nextDark = !isDark;
-        setIsDark(nextDark);
+    const handleToggle = () => {
+        if (onToggleTheme) {
+        onToggleTheme();
+        return;
+        }
+        const nextDark = !internalDark;
+        setInternalDark(nextDark);
         if (nextDark) {
         document.documentElement.classList.add('dark');
         localStorage.setItem('theme', 'dark');
@@ -40,7 +50,7 @@ interface AuroraBackgroundProps {
     return (
         <div
         className={`relative min-h-screen w-full overflow-x-hidden transition-colors duration-500 ${
-            isDark ? 'bg-[#07070b] text-white' : 'bg-[#f8f9fc] text-slate-900'
+            isDark ? 'dark bg-[#07070b] text-white' : 'bg-[#f8f9fc] text-slate-900'
         }`}
         >
         {/* Latar Belakang Animated Aurora (Ungu, Biru, Merah) */}
@@ -69,7 +79,7 @@ interface AuroraBackgroundProps {
         {showThemeToggle && (
             <button
             type="button"
-            onClick={toggleTheme}
+            onClick={handleToggle}
             aria-label="Ganti tema"
             className={`fixed top-5 right-5 z-50 inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition ${
                 isDark

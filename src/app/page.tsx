@@ -33,7 +33,9 @@ export default function HomePage() {
     };
 
     return (
-        <AuroraBackground showThemeToggle={false}>
+        <AuroraBackground showThemeToggle={false}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}>
         <div className="min-h-screen w-full px-4 pb-16 pt-6 sm:px-6">
             {/* Navbar Glassmorphism */}
             <header className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-3 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-white/15 dark:bg-white/5 sm:px-6">
